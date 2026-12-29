@@ -1,0 +1,19 @@
+# Self-hosted setup (Coolify)
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      U2NET_HOME: /models
+    volumes:
+      - clearcut_models:/models
+  frontend:
+    build:
+      context: ./client
+      args:
+        NEXT_PUBLIC_API_URL: /backend
+        INTERNAL_API_URL: http://backend:8000
+    restart: unless-stopped
+    depends_on: [backend]
+volumes:
+  clearcut_models:

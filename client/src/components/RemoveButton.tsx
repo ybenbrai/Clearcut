@@ -24,7 +24,7 @@ export function RemoveButton({ file }: RemoveButtonProps) {
       const formData = new FormData();
       formData.append("image", file);
 
-      const response = await fetch("http://localhost:8000/remove-background", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"}/remove-background`, {
         method: "POST",
         body: formData,
       });
